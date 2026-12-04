@@ -2,41 +2,57 @@
     {
         "year": 1976,
         "title": "Colossal Cave Adventure",
-        "slug": "colossal-cave-adventure"
+        "slug": "colossal-cave-adventure",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1980,
         "title": "Zork",
-        "slug": "zork"
+        "slug": "zork",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1984,
         "title": "King's Quest",
-        "slug": "kings-quest"
+        "slug": "kings-quest",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1987,
         "title": "Leisure Suit Larry",
-        "slug": "leisure-suit-larry"
+        "slug": "leisure-suit-larry",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1990,
         "title": "The Secret of Monkey Island",
-        "slug": "the-secret-of-monkey-island"
+        "slug": "the-secret-of-monkey-island",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1993,
         "title": "Myst",
-        "slug": "myst"
+        "slug": "myst",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1995,
         "title": "Full Throttle",
-        "slug": "full-throttle"
+        "slug": "full-throttle",
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1998,
         "title": "Grim Fandango",
-        "slug": "grim-fandango"
+        "slug": "grim-fandango",
+        "actual": -1.0,
+        "expected": -1.0
     }
 ]

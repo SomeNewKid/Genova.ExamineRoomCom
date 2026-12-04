@@ -139,8 +139,10 @@ public sealed class Website : WebsiteBase
         IEnumerable<IHtmlModifier> websiteModifiers = new IHtmlModifier[]
         {
             new PageHeadingModifier(),
+            new PageAnchorModifier(),
             new GameTimelineModifier(),
-            new ReviewNavigationModifier(),
+            new GameNavigationModifier(),
+            new GameRatingModifier(),
         };
 
         return baseModifiers.Concat(websiteModifiers);

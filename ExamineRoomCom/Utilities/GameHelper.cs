@@ -10,7 +10,7 @@ namespace Genova.ExamineRoomCom.Utilities;
 /// <summary>
 /// Provides utility methods for the games presented by the website.
 /// </summary>
-internal class GameHelper
+internal static class GameHelper
 {
     /// <summary>
     /// Gets the games presented by the website.

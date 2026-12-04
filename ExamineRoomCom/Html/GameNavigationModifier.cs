@@ -1,13 +1,10 @@
 ﻿// This file is part of the Genova project licensed under the GNU General Public License v3.0.
 // See the LICENSE file in the project root for more information.
 
-using System.Collections;
-using System.Collections.Specialized;
 using AngleSharp.Dom;
 using Genova.Common.Execution;
 using Genova.Common.Html;
 using Genova.Common.Markdown;
-using Genova.Common.Utilities;
 using Genova.Common.Websites;
 using Genova.ExamineRoomCom.Models;
 using Genova.ExamineRoomCom.Utilities;
@@ -17,7 +14,7 @@ namespace Genova.ExamineRoomCom.Html;
 /// <summary>
 /// Injects "Previous review" and "Next review" hyperlinks after the &lt;main&gt; element on review pages.
 /// </summary>
-internal sealed class ReviewNavigationModifier : IHtmlModifier
+internal sealed class GameNavigationModifier : IHtmlModifier
 {
     private string? _slug;
 

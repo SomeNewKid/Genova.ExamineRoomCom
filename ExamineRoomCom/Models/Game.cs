@@ -6,8 +6,18 @@ namespace Genova.ExamineRoomCom.Models;
 /// <summary>
 /// Represents a game reviewed on this website.
 /// </summary>
-internal class Game
+internal sealed class Game
 {
+    /// <summary>
+    /// Gets or sets the actual rating of the game.
+    /// </summary>
+    public float Actual { get; set; }
+
+    /// <summary>
+    /// Gets or sets the expected rating of the game.
+    /// </summary>
+    public float Expected { get; set; }
+
     /// <summary>
     /// Gets or sets the URL slug of the game.
     /// </summary>
