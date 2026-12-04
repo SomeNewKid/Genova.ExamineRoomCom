@@ -4,6 +4,7 @@
   --branch: 1.75rem;
   --line-width: 1px;
   position: relative;
+  margin-top: 3rem;
 }
 
 .timeline-years,
@@ -50,7 +51,7 @@
   justify-self: center;
   background: #d7d0cb;
   color: currentColor;
-  padding-block: .1rem;
+  padding-top: .3rem;
 }
 
 .timeline-game {

@@ -9,7 +9,6 @@ using Genova.Common.Html;
 using Genova.Common.Websites;
 using Genova.ExamineRoomCom.Models;
 using Genova.ExamineRoomCom.Utilities;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Genova.ExamineRoomCom.Html;
 

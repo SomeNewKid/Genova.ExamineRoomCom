@@ -21,4 +21,4 @@ This website does not require registration, collect personal information, or use
 
 ## Accessibility
 
-I have endeavoured to make this website accessible to all users.  If any part of this website is inaccessible to you, it would be disappointing.
+I have endeavoured to make this website accessible to all users.  If any part of this website is inaccessible to you, it would be regrettable.

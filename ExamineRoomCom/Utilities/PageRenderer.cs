@@ -266,7 +266,7 @@ internal static class PageRenderer
       <div class="layout-container">
         <div class="site-title">
           <a href="/" class="naked" title="Examine Room">
-            <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+            <span class="terminal-prompt" aria-hidden="true"></span>
             <strong>Examine Room</strong>
             <span class="terminal-cursor" aria-hidden="true"></span>
           </a>

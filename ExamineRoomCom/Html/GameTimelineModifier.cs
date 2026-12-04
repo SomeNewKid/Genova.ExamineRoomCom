@@ -17,12 +17,19 @@ namespace Genova.ExamineRoomCom.Html;
 internal sealed class GameTimelineModifier : IHtmlModifier
 {
     private string? _path;
+    private string[] _queries = [];
 
     /// <inheritdoc/>
     public void Initialize(IExecutionContext executionContext, IWebsite website)
     {
         string pathAndQuery = executionContext.RequestContext.PathAndQuery;
-        string path = pathAndQuery.Split('?')[0];
+        string[] pathQuery = pathAndQuery.Split('?', 2);
+        string path = pathQuery[0];
+        if (pathQuery.Length > 1)
+        {
+            _queries = pathQuery[1].Split('&', StringSplitOptions.RemoveEmptyEntries);
+        }
+
         if (path.StartsWith('/'))
         {
             _path = path;
@@ -60,7 +67,10 @@ internal sealed class GameTimelineModifier : IHtmlModifier
                     p.Replace(timelineElement);
                 }
 
-                AddTimelineStylesheet(document);
+                if (!_queries.Contains("essential"))
+                {
+                    AddTimelineStylesheet(document);
+                }
 
                 break;
             }
@@ -77,7 +87,7 @@ internal sealed class GameTimelineModifier : IHtmlModifier
         years.Sort();
 
 
-        StringBuilder html = new StringBuilder();
+        StringBuilder html = new ();
         html.AppendLine("""
             <div class="timeline">
               <div class="timeline-key" aria-hidden="true">

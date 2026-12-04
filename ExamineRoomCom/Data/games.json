@@ -12,40 +12,40 @@
         "title": "Adventureland",
         "slug": "adventureland",
         "kind": "text",
-        "actual": 1.5,
-        "expected": 1.0
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1979,
         "title": "Pirate Adventure",
         "slug": "pirate-adventure",
         "kind": "text",
-        "actual": 1.5,
-        "expected": 1.0
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1979,
         "title": "Strange Odyssey",
         "slug": "strange-odyssey",
         "kind": "text",
-        "actual": 1.5,
-        "expected": 1.0
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1979,
         "title": "Mystery Fun House",
         "slug": "mystery-fun-house",
         "kind": "text",
-        "actual": 1.5,
-        "expected": 1.0
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1980,
         "title": "Zork",
         "slug": "zork",
         "kind": "text",
-        "actual": 1.5,
-        "expected": 1.0
+        "actual": -1.0,
+        "expected": -1.0
     },
     {
         "year": 1984,

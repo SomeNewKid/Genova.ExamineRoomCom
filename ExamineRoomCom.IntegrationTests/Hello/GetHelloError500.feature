@@ -7,4 +7,4 @@
     When I request "/hello/error-500"
     Then the response status code should be 500
     And I should see "Internal server error" in the response
-    And I should see "Something has gone wrong with the machinery behind the scenes" in the response
+    And I should see "Something unexpected has happened" in the response
