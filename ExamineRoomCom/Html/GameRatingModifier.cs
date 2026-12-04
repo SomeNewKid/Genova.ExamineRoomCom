@@ -163,6 +163,7 @@ internal sealed class GameRatingModifier : IHtmlModifier
         reference.TextContent = "about the rating system";
         footnote.TextContent = "Learn ";
         footnote.AppendChild(reference);
+        footnote.AppendChild(document.CreateTextNode("."));
         wrapper.AppendChild(footnote);
 
         // Insert after <main> as a sibling.

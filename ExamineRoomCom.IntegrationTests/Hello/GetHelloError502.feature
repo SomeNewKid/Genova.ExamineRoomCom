@@ -7,4 +7,4 @@
     When I request "/hello/error-502"
     Then the response status code should be 502
     And I should see "Bad gateway" in the response
-    And I should see "TODO introduction about the bad gateway error" in the response
+    And I should see "Your journey has been interrupted by a faulty gateway" in the response

@@ -1,0 +1,158 @@
+﻿
+.timeline {
+  --axis: 1.75rem;
+  --branch: 1.75rem;
+  --line-width: 1px;
+  position: relative;
+}
+
+.timeline-years,
+.timeline-games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-years {
+  position: relative;
+  padding-block: .25rem;
+}
+
+/* The continuous vertical axis. */
+.timeline-years::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--axis);
+  border-inline-start: var(--line-width) solid currentColor;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Years sit on the axis, interrupting the line. */
+.timeline-year h2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--axis) * 2) minmax(0, 1fr);
+  margin: 0;
+  font-size: .8889rem;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  line-height: 1.2;
+}
+
+.timeline-year {
+  margin-top: 1rem;
+}
+
+.timeline-year h2 span {
+  grid-column: 1;
+  justify-self: center;
+  background: #d7d0cb;
+  color: currentColor;
+  padding-block: .1rem;
+}
+
+.timeline-game {
+  display: grid;
+  grid-template-columns: var(--axis) var(--branch) minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: .3rem;
+}
+
+.timeline-game::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  border-block-start: var(--line-width) solid currentColor;
+  align-self: start;
+  margin-block-start: .8em;
+  margin-inline-end: .5rem;
+}
+
+.timeline-game a {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  overflow-wrap: anywhere;
+  line-height: 1.2222rem;
+  font-weight: bold;
+}
+
+.timeline-game a:is(:hover, :focus, :active) {
+    border-bottom-width: 1px;
+    box-shadow: 0 2px 0 currentColor;
+}
+
+.timeline-key {
+  display: none;
+}
+
+/* Two-sided timeline when there is sufficient room. */
+@media (min-width: 48rem) {
+  .timeline {
+    --axis: 50%;
+  }
+
+  .timeline-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--branch) * 2);
+    text-align: left;
+    margin-block-end: .75rem;
+    background-color: #c9c1ba;
+  }
+
+  .timeline-key span:first-of-type {
+    text-align: right;
+  }
+
+  .timeline-year h2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline-game {
+    grid-template-columns:
+      minmax(0, 1fr) var(--branch)
+      var(--branch) minmax(0, 1fr);
+  }
+
+  .text-game::before {
+    grid-column: 2;
+    margin-inline: .5rem 0;
+  }
+
+  .text-game a {
+    grid-column: 1;
+    justify-self: end;
+    text-align: end;
+  }
+
+  .graphical-game::before {
+    grid-column: 3;
+  }
+
+  .graphical-game a {
+    grid-column: 4;
+  }
+}
+
+/* Dark theme overrides */
+
+html[data-theme="dark"] .timeline-year h2 span {
+    background-color: #101c24;
+}
+
+html[data-theme="dark"] .timeline-key {
+  background-color: #172732;
+}
+
+@media (prefers-color-scheme: dark) {
+    html: not([data-theme]) .timeline-year h2 span {
+        background-color: #101c24;
+    }
+
+    html: not([data-theme]) .timeline-key {
+        background-color: #172732;
+    }
+}

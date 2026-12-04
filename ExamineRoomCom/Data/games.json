@@ -3,20 +3,55 @@
         "year": 1976,
         "title": "Colossal Cave Adventure",
         "slug": "colossal-cave-adventure",
+        "kind": "text",
         "actual": -1.0,
         "expected": -1.0
+    },
+    {
+        "year": 1978,
+        "title": "Adventureland",
+        "slug": "adventureland",
+        "kind": "text",
+        "actual": 1.5,
+        "expected": 1.0
+    },
+    {
+        "year": 1979,
+        "title": "Pirate Adventure",
+        "slug": "pirate-adventure",
+        "kind": "text",
+        "actual": 1.5,
+        "expected": 1.0
+    },
+    {
+        "year": 1979,
+        "title": "Strange Odyssey",
+        "slug": "strange-odyssey",
+        "kind": "text",
+        "actual": 1.5,
+        "expected": 1.0
+    },
+    {
+        "year": 1979,
+        "title": "Mystery Fun House",
+        "slug": "mystery-fun-house",
+        "kind": "text",
+        "actual": 1.5,
+        "expected": 1.0
     },
     {
         "year": 1980,
         "title": "Zork",
         "slug": "zork",
-        "actual": -1.0,
-        "expected": -1.0
+        "kind": "text",
+        "actual": 1.5,
+        "expected": 1.0
     },
     {
         "year": 1984,
         "title": "King's Quest",
         "slug": "kings-quest",
+        "kind": "graphical",
         "actual": -1.0,
         "expected": -1.0
     },
@@ -24,6 +59,7 @@
         "year": 1987,
         "title": "Leisure Suit Larry",
         "slug": "leisure-suit-larry",
+        "kind": "graphical",
         "actual": -1.0,
         "expected": -1.0
     },
@@ -31,6 +67,7 @@
         "year": 1990,
         "title": "The Secret of Monkey Island",
         "slug": "the-secret-of-monkey-island",
+        "kind": "graphical",
         "actual": -1.0,
         "expected": -1.0
     },
@@ -38,6 +75,7 @@
         "year": 1993,
         "title": "Myst",
         "slug": "myst",
+        "kind": "graphical",
         "actual": -1.0,
         "expected": -1.0
     },
@@ -45,6 +83,7 @@
         "year": 1995,
         "title": "Full Throttle",
         "slug": "full-throttle",
+        "kind": "graphical",
         "actual": -1.0,
         "expected": -1.0
     },
@@ -52,6 +91,7 @@
         "year": 1998,
         "title": "Grim Fandango",
         "slug": "grim-fandango",
+        "kind": "graphical",
         "actual": -1.0,
         "expected": -1.0
     }

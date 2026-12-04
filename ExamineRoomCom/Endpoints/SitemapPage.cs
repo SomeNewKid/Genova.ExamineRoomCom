@@ -87,13 +87,18 @@ internal static class SitemapPage
 
             string query = StringHelper.GetNonNullValue(httpContext.Request.QueryString.Value);
 
-            List<Page> pages = GetPages();
-
             StringBuilder builder = new();
             builder.AppendLine("<h1>Sitemap</h1>");
             builder.AppendLine($"<p class=\"slim\"><a href=\"/\">Home</a></p>");
+            builder.AppendLine($"<p class=\"slim\"><a href=\"/notices\">Notices</a></p>");
 
-            AppendPrimaryPagesHtml(builder, pages);
+            Game[] games = GameHelper.GetGames();
+
+            Game[] textGames = games.Where(g => g.Kind.Equals("text", StringComparison.OrdinalIgnoreCase)).ToArray();
+            Game[] graphicalGames = games.Where(g => g.Kind.Equals("graphical", StringComparison.OrdinalIgnoreCase)).ToArray();
+
+            ListGames(builder, textGames, "Text adventure games");
+            ListGames(builder, graphicalGames, "Graphical adventure games");
 
             string fragment = builder.ToString();
 
@@ -104,15 +109,23 @@ internal static class SitemapPage
         .WithMetadata(new WebsiteRouteInfo(Website.Identifier));
     }
 
-    private static void AppendPrimaryPagesHtml(StringBuilder builder, List<Page> pages)
+    private static void ListGames(StringBuilder builder, Game[] games, string title)
     {
-        foreach (Page page in pages)
+        if (games.Length == 0)
         {
-            if (!page.Path.StartsWith(ErrorPath, StringComparison.OrdinalIgnoreCase))
-            {
-                builder.AppendLine($"<p><a href=\"{page.Path}\">{page.Title}</a></p>");
-            }
+            return;
         }
+
+        builder.AppendLine($"<h2>{title}</h2>");
+
+        builder.Append("<ul>");
+
+        foreach(Game game in games)
+        {
+            builder.AppendLine($"<li><a href=\"/{game.Slug}\">{game.Title}</a></li>");
+        }
+
+        builder.Append("</ul>");
     }
 
     private static string SitemapLoc(string domain, string path)

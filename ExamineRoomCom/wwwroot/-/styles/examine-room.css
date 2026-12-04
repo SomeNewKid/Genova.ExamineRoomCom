@@ -64,6 +64,10 @@ h1 {
     margin-top: 2.25rem;
 }
 
+p.slim {
+  margin-bottom: .75rem;
+}
+
 picture.hero {
     width: 100%;
     height: clamp(256px, 50vw, 329px);
@@ -103,7 +107,7 @@ picture.hero > img {
 }
 
 .game-scorecard p {
-   font-size: .833333rem;
+   font-size: .8889rem;
 }
 
 .star-rating {
@@ -239,7 +243,7 @@ picture.hero > img {
 }
 
 .back-to-top .label {
-    font-size: 0.8889em;
+    font-size: .8889em;
     border-bottom: 2px solid transparent;
 }
 
@@ -261,6 +265,80 @@ article .reading-area,
 footer .reading-area {
   margin: 0 auto;
   max-width: 39rem;
+}
+
+footer .footline {
+    font-size: 0.8889em;
+    display: flex;
+    align-items: baseline;
+    gap: .75rem 1rem;
+    flex-wrap: wrap;
+    margin: 0 0 1em 0;
+}
+
+footer .inline-links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body > footer .smallprint p {
+    font-size: 0.8222em;
+    line-height: 1.6em;
+    margin: .5em 0;
+    opacity: .9;
+}
+
+body > footer .reading-area {
+    margin: 1em auto 1em 0;
+}
+
+.cc-license {
+  opacity: .7;
+  text-align: right;
+}
+
+.cc-license a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  border: none;
+}
+
+.cc-license a[href^="http://"]:after,
+.cc-license a[href^="https://"]:after {
+  content: none !important;
+}
+
+.cc-icon {
+  display: inline-block;
+  width: 2em;
+  height: 2em;
+  background: currentColor;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.cc-icon--cc {
+  -webkit-mask-image: url('/-/images/cc.svg');
+  mask-image: url('/-/images/cc.svg');
+}
+
+.cc-icon--by {
+  -webkit-mask-image: url('/-/images/by.svg');
+  mask-image: url('/-/images/by.svg');
+}
+
+.cc-icon--nc {
+  -webkit-mask-image: url('/-/images/nc.svg');
+  mask-image: url('/-/images/nc.svg');
 }
 
 /* Theme toggle */
@@ -319,5 +397,4 @@ html[data-theme="dark"] .star-rating-stars {
         color: #6093a6;
         background-color: #223a48;
     }
-
 }

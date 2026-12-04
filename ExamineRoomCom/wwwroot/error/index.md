@@ -4,6 +4,6 @@ image: error
 
 # Unexpected error
 
-TODO introduction about the unexpected error.
+You have encountered an unexpected obstacle. Unfortunately, this is not a puzzle you can solve.
 
-You can go back to the [home page](/) or browse the [sitemap](/sitemap) to continue.
+Try returning to the [home page](/) or consulting the [sitemap](/sitemap) for an alternative route.

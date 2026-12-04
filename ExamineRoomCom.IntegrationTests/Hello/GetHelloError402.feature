@@ -7,4 +7,4 @@
     When I request "/hello/error-402"
     Then the response status code should be 402
     And I should see "Unexpected error" in the response
-    And I should see "TODO introduction about the unexpected error" in the response
+    And I should see "You have encountered an unexpected obstacle" in the response

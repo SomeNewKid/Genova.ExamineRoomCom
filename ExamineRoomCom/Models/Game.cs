@@ -19,6 +19,11 @@ internal sealed class Game
     public float Expected { get; set; }
 
     /// <summary>
+    /// Gets or sets the kind of the game ("text" or "graphical").
+    /// </summary>
+    public string Kind { get; set; } = string.Empty;
+
+    /// <summary>
     /// Gets or sets the URL slug of the game.
     /// </summary>
     public string Slug { get; set; } = string.Empty;

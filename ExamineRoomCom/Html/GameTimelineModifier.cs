@@ -22,12 +22,26 @@ internal sealed class GameTimelineModifier : IHtmlModifier
     public void Initialize(IExecutionContext executionContext, IWebsite website)
     {
         string pathAndQuery = executionContext.RequestContext.PathAndQuery;
-        _path = pathAndQuery.Split('?')[0];
+        string path = pathAndQuery.Split('?')[0];
+        if (path.StartsWith('/'))
+        {
+            _path = path;
+        }
+        else
+        {
+            _path = "/" + path;
+        }
     }
 
     /// <inheritdoc/>
     public void Modify(IDocument document)
     {
+        if (string.IsNullOrEmpty(_path) ||
+            !_path.Equals("/", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
         foreach (IElement p in document.QuerySelectorAll("p"))
         {
             string text = p.TextContent.Trim();
@@ -46,6 +60,8 @@ internal sealed class GameTimelineModifier : IHtmlModifier
                     p.Replace(timelineElement);
                 }
 
+                AddTimelineStylesheet(document);
+
                 break;
             }
         }
@@ -54,19 +70,69 @@ internal sealed class GameTimelineModifier : IHtmlModifier
     private static string GetTimelineHtml()
     {
         Game[] games = GameHelper.GetGames();
+
+        Dictionary<int, List<Game>> groupedGames = GroupGamesByYear(games);
+
+        List<int> years = groupedGames.Keys.ToList();
+        years.Sort();
+
+
         StringBuilder html = new StringBuilder();
-        html.AppendLine("<div>");
-        foreach (Game game in games)
+        html.AppendLine("""
+            <div class="timeline">
+              <div class="timeline-key" aria-hidden="true">
+                <span>Text adventure games</span>
+                <span>Graphical adventure games</span>
+              </div>
+              <ol class="timeline-years" role="list">
+            """);
+
+        foreach (int year in years)
         {
-            html.Append("<p>");
-            html.Append($"<a href=\"/{game.Slug}\">");
-            html.Append(game.Title);
-            html.Append("</a>");
-            html.AppendLine("</p>");
+            html.AppendLine($"""
+                <li class="timeline-year">
+                    <h2><span>{year}</span></h2>
+                    <ul class="timeline-games" role="list">                
+                """);
+
+            List<Game> gamesInYear = groupedGames[year];
+            foreach (Game game in gamesInYear)
+            {
+                html.Append("<li class=\"timeline-game ");
+                html.Append(game.Kind.Equals("text", StringComparison.OrdinalIgnoreCase) ? "text-game" : "graphical-game");
+                html.Append("\"><a href=\"/");
+                html.Append(game.Slug);
+                html.Append("\">");
+                html.Append(game.Title);
+                html.Append("</a>");
+                html.AppendLine("</li>");
+            }
+
+            html.AppendLine("</ul></li>");
         }
 
-        html.AppendLine("</div>");
+        html.AppendLine("""            
+              </ol>
+            </div>
+            """);
         return html.ToString();
+    }
+
+    private static Dictionary<int, List<Game>> GroupGamesByYear(Game[] games)
+    {
+        Dictionary<int, List<Game>> gamesByYear = [];
+        foreach (Game game in games)
+        {
+            if (!gamesByYear.TryGetValue(game.Year, out List<Game>? value))
+            {
+                value = [];
+                gamesByYear[game.Year] = value;
+            }
+
+            value.Add(game);
+        }
+
+        return gamesByYear;
     }
 
     private static bool IsTimelinePlaceholder(string text)
@@ -74,5 +140,19 @@ internal sealed class GameTimelineModifier : IHtmlModifier
         return text.StartsWith(":::", StringComparison.Ordinal) &&
                text.Contains("TIMELINE", StringComparison.OrdinalIgnoreCase) &&
                text.EndsWith(":::", StringComparison.Ordinal);
+    }
+
+    private static void AddTimelineStylesheet(IDocument document)
+    {
+        IElement? head = document.Head;
+        if (head is null)
+        {
+            return;
+        }
+
+        IElement link = document.CreateElement("link");
+        link.SetAttribute("rel", "stylesheet");
+        link.SetAttribute("href", "/-/styles/timeline.css");
+        head.AppendChild(link);
     }
 }
