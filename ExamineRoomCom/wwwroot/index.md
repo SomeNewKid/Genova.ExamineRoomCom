@@ -6,3 +6,7 @@ image: pirate-adventure
 # Exploring worlds, one room at a time
 
 Introduction...
+
+::: TIMELINE :::
+
+Conclusion...

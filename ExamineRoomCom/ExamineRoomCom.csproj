@@ -75,8 +75,15 @@
     <EmbeddedResource Include="Data\**" />
   </ItemGroup>
   <ItemGroup>
-    <Content Remove="wwwroot\index.md" />
-    <Content Remove="wwwroot\notices.md" />
+    <Content Remove="Data\games.json" />
+    <Content Remove="wwwroot\colossal-cave-adventure.md" />
+    <Content Remove="wwwroot\full-throttle.md" />
+    <Content Remove="wwwroot\grim-fandango.md" />
+    <Content Remove="wwwroot\kings-quest.md" />
+    <Content Remove="wwwroot\leisure-suit-larry.md" />
+    <Content Remove="wwwroot\myst.md" />
+    <Content Remove="wwwroot\the-secret-of-monkey-island.md" />
+    <Content Remove="wwwroot\zork.md" />
   </ItemGroup>
 
   <!-- Additional Files -->

@@ -1,12 +1,13 @@
 ﻿// This file is part of the Genova project licensed under the GNU General Public License v3.0.
 // See the LICENSE file in the project root for more information.
 
-using System.Collections.Specialized;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Text;
 using Genova.Common.Execution;
 using Genova.Common.Utilities;
 using Genova.Common.Websites;
+using Genova.ExamineRoomCom.Models;
 using Genova.ExamineRoomCom.Utilities;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -51,26 +52,17 @@ internal static class SitemapPage
         {
             string domain = httpContext.Request.Host.ToString();
 
-            List<PrimaryPage> pages = GetPages();
+            List<Page> pages = GetPages();
 
             List<string> locs = [];
             locs.Add(SitemapLoc(domain, "/"));
             locs.Add(SitemapLoc(domain, "/sitemap"));
 
-            foreach (PrimaryPage page in pages)
+            foreach (Page page in pages)
             {
                 if (!page.Path.StartsWith(ErrorPath, StringComparison.OrdinalIgnoreCase))
                 {
                     locs.Add(SitemapLoc(domain, page.Path));
-
-                    foreach (object key in page.SecondaryPages.Keys)
-                    {
-                        string? secondaryPath = key as string;
-                        if (!string.IsNullOrWhiteSpace(secondaryPath))
-                        {
-                            locs.Add(SitemapLoc(domain, secondaryPath));
-                        }
-                    }
                 }
             }
 
@@ -95,7 +87,7 @@ internal static class SitemapPage
 
             string query = StringHelper.GetNonNullValue(httpContext.Request.QueryString.Value);
 
-            List<PrimaryPage> pages = GetPages();
+            List<Page> pages = GetPages();
 
             StringBuilder builder = new();
             builder.AppendLine("<h1>Sitemap</h1>");
@@ -105,37 +97,21 @@ internal static class SitemapPage
 
             string fragment = builder.ToString();
 
-            string? html = PageRenderer.RenderHtml(executionContext.RequestContext, fragment, query, null, "myst");
+            string? html = PageRenderer.RenderHtml(executionContext.RequestContext, fragment, query, null, "sitemap");
 
             return Results.Text(html, "text/html");
         })
         .WithMetadata(new WebsiteRouteInfo(Website.Identifier));
     }
 
-    private static void AppendPrimaryPagesHtml(StringBuilder builder, List<PrimaryPage> pages)
+    private static void AppendPrimaryPagesHtml(StringBuilder builder, List<Page> pages)
     {
-        foreach (PrimaryPage page in pages)
+        foreach (Page page in pages)
         {
             if (!page.Path.StartsWith(ErrorPath, StringComparison.OrdinalIgnoreCase))
             {
                 builder.AppendLine($"<p><a href=\"{page.Path}\">{page.Title}</a></p>");
-                if (page.SecondaryPages.Count > 0)
-                {
-                    builder.AppendLine("<ul>");
-                    AppendSecondaryPagesHtml(builder, page.SecondaryPages);
-                    builder.AppendLine("</ul>");
-                }
             }
-        }
-    }
-
-    private static void AppendSecondaryPagesHtml(StringBuilder builder, OrderedDictionary secondaryPages)
-    {
-        foreach (object key in secondaryPages.Keys)
-        {
-            string? secondaryPath = key as string;
-            string? secondaryTitle = secondaryPages[key] as string;
-            builder.AppendLine($"<li><a href=\"{secondaryPath}\">{secondaryTitle}</a></li>");
         }
     }
 
@@ -148,23 +124,34 @@ internal static class SitemapPage
                 """;
     }
 
-    private static List<PrimaryPage> GetPages()
+    private static List<Page> GetPages()
     {
-        List<PrimaryPage> pages = [];
+        List<Page> pages = [];
 
-        AddPages(pages, "/foundations");
-        AddPages(pages, "/text-ai");
-        AddPages(pages, "/vision-ai");
-        AddPages(pages, "/audio-ai");
-        AddPages(pages, "/multimodal-ai");
-        AddPages(pages, "/agent-ai");
-        AddPages(pages, "/other-ai");
+        Game[] games = GameHelper.GetGames();
+
+        foreach (Game game in games)
+        {
+            AddPage(pages, game);
+        }
+
         AddPages(pages, "/notices");
 
         return pages;
     }
 
-    private static void AddPages(List<PrimaryPage> list, string path)
+    private static void AddPage(List<Page> list, Game game)
+    {
+        Page page = new()
+        {
+            Path = $"/{game.Slug}",
+            Title = game.Title,
+        };
+
+        list.Add(page);
+    }
+
+    private static void AddPages(List<Page> list, string path)
     {
         string? markdown = PageRenderer.GetMarkdown(path);
         if (!string.IsNullOrWhiteSpace(markdown))
@@ -173,59 +160,21 @@ internal static class SitemapPage
 
             if (!string.IsNullOrWhiteSpace(title))
             {
-                PrimaryPage page = new()
+                Page page = new()
                 {
                     Path = path,
                     Title = title,
-                    Markdown = markdown,
                 };
-
-                LinkExtractionMode extractionMode = GetLinkExtractionMode(markdown);
-                Dictionary<string, string> links = extractionMode switch
-                {
-                    LinkExtractionMode.Headings => MarkdownHelper.ExtractLinksFromHeadings(markdown),
-                    LinkExtractionMode.List => MarkdownHelper.ExtractLinksFromList(markdown),
-                    _ => [],
-                };
-
-                foreach (KeyValuePair<string, string> link in links)
-                {
-                    page.SecondaryPages.Add(link.Key, link.Value);
-                }
 
                 list.Add(page);
             }
         }
     }
 
-    private static LinkExtractionMode GetLinkExtractionMode(string markdown)
-    {
-        // Prefer heading links if any line matches the heading link pattern
-        string[] lines = markdown.Split(["\r\n", "\n", "\r"], StringSplitOptions.None);
-        foreach (string line in lines)
-        {
-            if (line.StartsWith("## ["))
-            {
-                return LinkExtractionMode.Headings;
-            }
-
-            if (line.StartsWith("+ [") || line.StartsWith("- [") || line.StartsWith("* ["))
-            {
-                return LinkExtractionMode.List;
-            }
-        }
-
-        return LinkExtractionMode.None;
-    }
-
-    private sealed class PrimaryPage
+    private sealed class Page
     {
         public string Path { get; set; } = string.Empty;
 
         public string Title { get; set; } = string.Empty;
-
-        public string Markdown { get; set; } = string.Empty;
-
-        public OrderedDictionary SecondaryPages { get; set; } = [];
     }
 }

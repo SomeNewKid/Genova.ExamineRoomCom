@@ -13,7 +13,7 @@ body > header, .hero-image {
 }
 
 body > header .site-title a {
-    color: #35a3cb;
+    color: #3796b9;
 }
 
 .terminal-prompt {
@@ -61,14 +61,14 @@ body > header .site-title a {
 /* Content */
 
 h1 {
-    margin-top: 1.75rem;
+    margin-top: 2.25rem;
 }
 
 picture.hero {
     width: 100%;
     height: clamp(256px, 50vw, 329px);
     border: solid 1px #000;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 picture.hero > img {
@@ -76,6 +76,54 @@ picture.hero > img {
     height: 100%;
     object-fit: cover;
     object-position: 50% 50%;
+}
+
+
+/* Review navigation */
+
+.review-navigation-links {
+  margin-top: 2em;
+}
+
+.review-navigation-links nav {
+  max-width: 64ch;
+}
+
+.review-card {
+    width: 100%;
+    max-width: 311px;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+.review-card img {
+  width: 100%;
+  height: auto;
+  border-width: 2px 0;
+  border-style: solid;
+  border-color: #1c2e3c;
+}
+
+.review-card span {
+  display: block;
+  margin: 0 0 .25em 0;
+  padding: 0 .25em;
+  overflow-wrap: anywhere;
+  color: #909c98;
+  background-color: #1c2e3c;
+  font-size: .8889em;
+}
+
+.review-nav {
+  display: grid;
+  --gap: clamp(1em, 5vw, 3rem);
+  column-gap: var(--gap);
+  grid-template-columns: repeat(2, min(311px, calc((100% - var(--gap)) / 2)));
+  align-items: start;
+  list-style: none;
+  margin: 0 0 1em 0;
+  padding: 0;
+  justify-content: space-between;
 }
 
 /* Back to the top */
@@ -121,6 +169,12 @@ footer {
     margin-top: 4em;
     padding-top: 1em;
     background-color: #c9c1ba;
+}
+
+article .reading-area,
+footer .reading-area {
+  margin: 0 auto;
+  max-width: 39rem;
 }
 
 /* Theme toggle */

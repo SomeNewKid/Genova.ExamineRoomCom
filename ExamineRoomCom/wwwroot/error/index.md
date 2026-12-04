@@ -1,5 +1,5 @@
 ﻿---
-image: pirate-adventure
+image: error
 ---
 
 # Unexpected error
