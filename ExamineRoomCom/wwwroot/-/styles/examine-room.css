@@ -268,47 +268,50 @@ picture.hero > img {
 
 footer {
     margin-top: 4em;
-    padding-top: 1em;
     background-color: #c9c1ba;
 }
 
 article .reading-area,
-footer .reading-area {
+footer .reading-area,
+footer .smallprint {
   margin: 0 auto;
   max-width: 39rem;
 }
 
-footer .footline {
-    font-size: 0.8889em;
-    display: flex;
-    align-items: baseline;
-    gap: .75rem 1rem;
-    flex-wrap: wrap;
-    margin: 0 0 1em 0;
+body > footer .smallprint {
+  margin: 0 auto 0 0;
+  max-width: 64ch;
 }
 
-footer .inline-links {
-    display: flex;
-    gap: 1rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
+body > footer .smallprint {
+  margin-top: 1.5rem;
 }
 
 body > footer .smallprint p {
-    font-size: 0.8222em;
-    line-height: 1.6em;
-    margin: .5em 0;
-    opacity: .9;
+  font-size: 0.8222em;
+  line-height: 1.6667em;
+  margin-top: .5em;
+  margin-bottom: .5em;
 }
 
-body > footer .reading-area {
-    margin: 1em auto 1em 0;
+/* Copyright notice */
+
+.footer-controls {
+    display: flex;
+    flex-flow: row-reverse wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem 0 1.5rem;
+}
+
+.copyright,
+.cc-license,
+#theme-toggle {
+    display: flex;
 }
 
 .cc-license {
   opacity: .7;
-  text-align: right;
 }
 
 .cc-license a {
@@ -355,7 +358,7 @@ body > footer .reading-area {
 /* Theme toggle */
 
 #theme-toggle {
-    margin: 1em 0;
+    margin-inline-end: auto;
 }
 
 #theme-toggle-btn {

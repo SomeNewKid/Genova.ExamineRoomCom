@@ -303,36 +303,37 @@ internal static class PageRenderer
 
   <footer id="footer">
     <div class="layout-container">
-      <div class="footline">
-        <span>&copy;&nbsp;{year}</span>
-    
-        <nav aria-label="Footer links">
-          <ul class="inline-links">
+      <div class="reading-area">
+        <nav aria-label="Footer site links">
+          <ul class="horizontal-links">
             <li><a href="/">Home</a></li>
             <li><a href="/notices">Notices</a></li>
             <li><a href="/sitemap">Sitemap</a></li>
           </ul>
-        </nav>
+        <section aria-labelledby="notices-heading">
+          <h2 id="notices-heading" class="visually-hidden">Footer notices</h2>
+          <div class="smallprint">
+            <p>Now that artificial intelligence is here, it is important to remember the games, stories, and technlologies of an earlier era.  That said, all images on this website were generated using OpenAI’s ChatGPT, because I cannot draw.</p>
+          </div>
+        </section>
+        <div class="footer-controls">
+          <div class="copyright">
+            <div class="cc-license">
+              <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" title="Licensed under a Creative Commons Attribution-NonCommercial 4.0 International License">
+                <span class="cc-icon cc-icon--cc" aria-hidden="true"></span>
+                <span class="cc-icon cc-icon--by" aria-hidden="true"></span>
+                <span class="cc-icon cc-icon--nc" aria-hidden="true"></span>
+                <span class="visually-hidden">This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License</span>
+              </a>
+            </div>
+          </div>
+          <div id="theme-toggle"></div>
+        </div>
       </div>
-
-      <section aria-labelledby="notices-heading">
-        <h2 id="notices-heading" class="visually-hidden">Footer notices</h2>
-        <div class="smallprint reading-area">
-          <p>All images were generated using OpenAI’s ChatGPT.</p>
-        </div>
-        <div class="cc-license">
-          <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/" title="Licensed under a Creative Commons Attribution-NonCommercial 4.0 International License">
-            <span class="cc-icon cc-icon--cc" aria-hidden="true"></span>
-            <span class="cc-icon cc-icon--by" aria-hidden="true"></span>
-            <span class="cc-icon cc-icon--nc" aria-hidden="true"></span>
-            <span class="visually-hidden">This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License</span>
-          </a>
-        </div>
-      </section>
-
-      <div id="theme-toggle"></div>
+      
     </div>
   </footer>
+
 {nonEssentialJs}
 </body>
 </html> 
