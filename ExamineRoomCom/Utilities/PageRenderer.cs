@@ -310,6 +310,7 @@ internal static class PageRenderer
             <li><a href="/notices">Notices</a></li>
             <li><a href="/sitemap">Sitemap</a></li>
           </ul>
+        </nav>
         <section aria-labelledby="notices-heading">
           <h2 id="notices-heading" class="visually-hidden">Footer notices</h2>
           <div class="smallprint">
