@@ -93,6 +93,26 @@ picture.hero > img {
     object-position: 50% 50%;
 }
 
+/* Game tips */
+
+article details {
+    margin-block: 1.5rem;
+}
+
+article details > summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+article details > summary:hover,
+article details > summary:focus-visible {
+    text-decoration: underline;
+}
+
+article details[open] > summary {
+    margin-bottom: .75rem;
+}
+
 /* Game scorecard */
 
 /* Rating layout */

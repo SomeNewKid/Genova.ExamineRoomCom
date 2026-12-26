@@ -1,0 +1,87 @@
+// This file is part of the Genova project licensed under the GNU General Public License v3.0.
+// See the LICENSE file in the project root for more information.
+
+using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
+using FluentAssertions;
+using Genova.Common.Execution;
+using Genova.Common.Websites;
+using Genova.ExamineRoomCom.Html;
+using Moq;
+
+namespace Genova.ExamineRoomCom.UnitTests.Html;
+
+public class TipsModifier_Tests
+{
+    [Fact]
+    public async Task Modify_should_replace_tips_with_details_and_preserve_the_list_and_surrounding_content()
+    {
+        // Arrange
+        IDocument document = await new HtmlParser().ParseDocumentAsync("""
+            <main>
+              <p>Before.</p>
+              <p>::: TIPS :::</p>
+              <p>Non-spoiler tips.</p>
+              <p>Here are my tips for playing Colossal Cave Adventure:</p>
+              <ul><li>Read the instructions and ask for <code>HELP</code>.</li></ul>
+              <p>Finally, keep exploring.</p>
+              <p>::: /TIPS :::</p>
+              <p>After.</p>
+            </main>
+            """);
+        IElement main = document.QuerySelector("main")!;
+        IElement[] original = main.Children.ToArray();
+        TipsWrapper modifier = new();
+        modifier.Initialize(Mock.Of<IExecutionContext>(), Mock.Of<IWebsite>());
+
+        // Act
+        modifier.Modify(document);
+
+        // Assert
+        IElement details = main.QuerySelectorAll("details").Should().ContainSingle().Which;
+        main.Children.Should().Equal(original[0], details, original[7]);
+        IElement summary = details.QuerySelector("summary")!;
+        summary.InnerHtml.Should().Be("Non-spoiler tips.");
+        details.Children.Should().Equal(summary, original[3], original[4], original[5]);
+        details.QuerySelector("ul > li > code")!.TextContent.Should().Be("HELP");
+    }
+
+    [Fact]
+    public async Task Modify_should_preserve_inline_markup_and_handle_separate_tips_blocks()
+    {
+        // Arrange
+        IDocument document = await new HtmlParser().ParseDocumentAsync("""
+            <p>::: TIPS :::</p><p><em>Hints</em></p><p>One</p><p>::: /TIPS :::</p>
+            <p>::: OTHER :::</p>
+            <p>::: TIPS :::</p><p>More hints</p><p>Two</p><p>::: /TIPS :::</p>
+            """);
+
+        // Act
+        new TipsWrapper().Modify(document);
+
+        // Assert
+        document.Body!.Children.Select(e => e.InnerHtml).Should().Equal(
+            "<summary><em>Hints</em></summary><p>One</p>",
+            "::: OTHER :::",
+            "<summary>More hints</summary><p>Two</p>");
+    }
+
+    [Theory]
+    [InlineData("<p>No markers.</p>")]
+    [InlineData("<p>::: TIPS :::</p><p>Missing end.</p>")]
+    [InlineData("<p>Missing start.</p><p>::: /TIPS :::</p>")]
+    [InlineData("<p>::: TIPS :::</p><p>::: /TIPS :::</p>")]
+    [InlineData("<p>::: TIPS :::</p><p>Hints</p><div><p>::: /TIPS :::</p></div>")]
+    public async Task Modify_should_leave_content_unchanged_without_a_valid_block(string html)
+    {
+        // Arrange
+        IDocument document = await new HtmlParser().ParseDocumentAsync(html);
+        string original = document.Body!.InnerHtml;
+
+        // Act
+        new TipsWrapper().Modify(document);
+
+        // Assert
+        document.Body.InnerHtml.Should().Be(original);
+    }
+}

@@ -86,7 +86,6 @@ internal sealed class GameTimelineModifier : IHtmlModifier
         List<int> years = groupedGames.Keys.ToList();
         years.Sort();
 
-
         StringBuilder html = new ();
         html.AppendLine("""
             <div class="timeline">
