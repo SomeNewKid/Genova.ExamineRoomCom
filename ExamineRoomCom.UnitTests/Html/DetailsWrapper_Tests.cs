@@ -11,7 +11,7 @@ using Moq;
 
 namespace Genova.ExamineRoomCom.UnitTests.Html;
 
-public class TipsModifier_Tests
+public class DetailsWrapper_Tests
 {
     [Fact]
     public async Task Modify_should_replace_tips_with_details_and_preserve_the_list_and_surrounding_content()
@@ -31,7 +31,7 @@ public class TipsModifier_Tests
             """);
         IElement main = document.QuerySelector("main")!;
         IElement[] original = main.Children.ToArray();
-        TipsWrapper modifier = new();
+        DetailsWrapper modifier = new();
         modifier.Initialize(Mock.Of<IExecutionContext>(), Mock.Of<IWebsite>());
 
         // Act
@@ -57,7 +57,7 @@ public class TipsModifier_Tests
             """);
 
         // Act
-        new TipsWrapper().Modify(document);
+        new DetailsWrapper().Modify(document);
 
         // Assert
         document.Body!.Children.Select(e => e.InnerHtml).Should().Equal(
@@ -66,8 +66,36 @@ public class TipsModifier_Tests
             "<summary>More hints</summary><p>Two</p>");
     }
 
+    [Fact]
+    public async Task Modify_should_wrap_adjacent_game_and_tips_blocks_separately()
+    {
+        // Arrange
+        IDocument document = await new HtmlParser().ParseDocumentAsync("""
+            <p>::: GAME :::</p>
+            <p>How I played the game.</p>
+            <p>I used <a href="/emulator">an emulator</a>.</p>
+            <p>::: /GAME :::</p>
+            <p>::: TIPS :::</p>
+            <p>Non-spoiler tips.</p>
+            <ul><li>Read the instructions.</li></ul>
+            <p>::: /TIPS :::</p>
+            """);
+
+        // Act
+        new DetailsWrapper().Modify(document);
+
+        // Assert
+        document.Body!.Children.Select(e => e.LocalName).Should().Equal("details", "details");
+        document.QuerySelectorAll("details > summary").Select(e => e.TextContent)
+            .Should().Equal("How I played the game.", "Non-spoiler tips.");
+        document.QuerySelector("details:first-child > p > a")!.GetAttribute("href").Should().Be("/emulator");
+        document.QuerySelector("details:last-child > ul > li")!.TextContent.Should().Be("Read the instructions.");
+    }
+
     [Theory]
     [InlineData("<p>No markers.</p>")]
+    [InlineData("<p>::: GAME :::</p><p>Game</p><p>::: /TIPS :::</p>")]
+    [InlineData("<p>::: TIPS :::</p><p>Hints</p><p>::: /GAME :::</p>")]
     [InlineData("<p>::: TIPS :::</p><p>Missing end.</p>")]
     [InlineData("<p>Missing start.</p><p>::: /TIPS :::</p>")]
     [InlineData("<p>::: TIPS :::</p><p>::: /TIPS :::</p>")]
@@ -79,7 +107,7 @@ public class TipsModifier_Tests
         string original = document.Body!.InnerHtml;
 
         // Act
-        new TipsWrapper().Modify(document);
+        new DetailsWrapper().Modify(document);
 
         // Assert
         document.Body.InnerHtml.Should().Be(original);

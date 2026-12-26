@@ -144,7 +144,7 @@ public sealed class Website : WebsiteBase
             new GameNavigationModifier(),
             new GameRatingModifier(),
             new GameYearModifier(),
-            new TipsWrapper(),
+            new DetailsWrapper(),
         };
 
         return baseModifiers.Concat(websiteModifiers);

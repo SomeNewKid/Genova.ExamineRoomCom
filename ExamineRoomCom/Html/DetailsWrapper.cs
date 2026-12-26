@@ -9,9 +9,9 @@ using Genova.Common.Websites;
 namespace Genova.ExamineRoomCom.Html;
 
 /// <summary>
-/// Converts TIPS blocks into collapsible details with the first paragraph as the summary.
+/// Converts GAME and TIPS blocks into collapsible details with the first paragraph as the summary.
 /// </summary>
-internal sealed class TipsWrapper : IHtmlModifier
+internal sealed class DetailsWrapper : IHtmlModifier
 {
     /// <inheritdoc/>
     public void Initialize(IExecutionContext executionContext, IWebsite website)
@@ -24,7 +24,13 @@ internal sealed class TipsWrapper : IHtmlModifier
     {
         foreach (IElement start in document.QuerySelectorAll("p"))
         {
-            if (!IsMarker(start, "::: TIPS :::"))
+            string? closingMarker = GetMarker(start) switch
+            {
+                "::: GAME :::" => "::: /GAME :::",
+                "::: TIPS :::" => "::: /TIPS :::",
+                _ => null,
+            };
+            if (closingMarker is null)
             {
                 continue;
             }
@@ -32,13 +38,8 @@ internal sealed class TipsWrapper : IHtmlModifier
             // Validate the sibling range before moving any content.
             IElement? title = null;
             IElement? end = start.NextElementSibling;
-            while (end is not null && !IsMarker(end, "::: /TIPS :::"))
+            while (end is not null && GetMarker(end) is null)
             {
-                if (IsMarker(end, "::: TIPS :::"))
-                {
-                    break;
-                }
-
                 if (end.LocalName == "p")
                 {
                     title ??= end;
@@ -47,7 +48,7 @@ internal sealed class TipsWrapper : IHtmlModifier
                 end = end.NextElementSibling;
             }
 
-            if (title is null || end is null || !IsMarker(end, "::: /TIPS :::"))
+            if (title is null || end is null || GetMarker(end) != closingMarker)
             {
                 continue;
             }
@@ -71,9 +72,22 @@ internal sealed class TipsWrapper : IHtmlModifier
         }
     }
 
-    private static bool IsMarker(IElement element, string marker)
+    private static string? GetMarker(IElement element)
     {
-        return element.LocalName == "p" &&
-            element.TextContent.Trim().Equals(marker, StringComparison.OrdinalIgnoreCase);
+        if (element.LocalName != "p")
+        {
+            return null;
+        }
+
+        string text = element.TextContent.Trim();
+        if (!text.StartsWith(":::", StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        string marker = text.ToUpperInvariant();
+        return marker is "::: GAME :::" or "::: /GAME :::" or "::: TIPS :::" or "::: /TIPS :::"
+            ? marker
+            : null;
     }
 }
