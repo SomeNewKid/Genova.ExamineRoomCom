@@ -21,6 +21,7 @@ The game provided very little actual **enjoyment**.  When I finally finished the
 
 So I am giving Colossal Cave Adventure one and a half stars, recognising its tremendous technical creativity, while noting its frustrating gameplay, thin story, and absence of charm.
 
+
 ::: GAME :::
 
 How I played the game.
@@ -33,9 +34,10 @@ I ultimately used [eXoDOS](https://www.retro-exo.com/exodos_M.html) to play the 
 
 ::: /GAME :::
 
+
 ::: TIPS :::
 
-Non-spoiler tips.
+Spoiler-free tips.
 
 Here are my tips for playing Colossal Cave Adventure:
 

@@ -12,8 +12,8 @@
         "title": "Adventureland",
         "slug": "adventureland",
         "kind": "text",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 2.5,
+        "expected": 2.0
     },
     {
         "year": 1979,
