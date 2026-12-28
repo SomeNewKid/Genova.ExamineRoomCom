@@ -30,7 +30,7 @@ How I played the game.
 
 I considered using a TRS-80 emulator to play Adventureland, but chose to play the version available with [eXoDOS](https://www.retro-exo.com/exodos_M.html), which uses the ScottFree interpreter for Scott Adams games.
 
-The game never crashed on me, though DOSBox closed as soon as I typed `SCORE` after depositing the last treasure.  I&nbsp;had no time to read the final messages.  I&nbsp;used AI to create a `.bat` file that pauses DOSBox after the game exits so I could read them.
+The game never crashed on me, though DOSBox closed as soon as I typed `SCORE` after depositing the last treasure.  I&nbsp;had no time to read the final messages.  I&nbsp;used AI to create a `.bat` file that pauses DOSBox after the game exits so I can read them.
 
 ::: /GAME :::
 
@@ -48,6 +48,6 @@ Here are my tips for playing Adventureland:
 * The maze is simple, though dropping objects as breadcrumbs still helps.
 * There may be more than one way to overcome a challenge.
 
-Finally, don't be too proud to seek out answers to difficult puzzles.
+Finally, don't be too proud to seek out answers to difficult puzzles.  Start with the [Official Scott Adams’ Adventure Hint Book](https://www.mocagh.org/ai/scottadams-hintbook-alt.pdf), which adds to the nostalgia.
 
 ::: /TIPS :::
