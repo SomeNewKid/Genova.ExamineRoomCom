@@ -20,24 +20,24 @@
         "title": "Pirate Adventure",
         "slug": "pirate-adventure",
         "kind": "text",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 2.5,
+        "expected": 2.0
     },
     {
         "year": 1979,
         "title": "Strange Odyssey",
         "slug": "strange-odyssey",
         "kind": "text",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 2.5,
+        "expected": 2.0
     },
     {
         "year": 1979,
         "title": "Mystery Fun House",
         "slug": "mystery-fun-house",
         "kind": "text",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 2.5,
+        "expected": 2.0
     },
     {
         "year": 1980,

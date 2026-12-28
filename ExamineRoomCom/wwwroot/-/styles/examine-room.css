@@ -93,6 +93,11 @@ picture.hero > img {
     object-position: 50% 50%;
 }
 
+article p img {
+    margin: 0 auto;
+}
+
+
 /* Game tips */
 
 article details {

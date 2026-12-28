@@ -5,13 +5,13 @@ image: adventureland
 
 # Adventureland
 
-While the Scott Adams adventure games may not be particularly well known, I&nbsp;have very fond memories of playing some of these games on a TRS-80 Model&nbsp;I.  Despite my fondness, I&nbsp;am only expecting a two-star game.
+While the Scott Adams adventure games may not be particularly well known, I&nbsp;have very fond memories of playing some of these games on a TRS-80 Model&nbsp;I.  Despite my fondness, I&nbsp;was only expecting a two-star game.
 
 The reason for my modest expectation is that a TRS-80 Model&nbsp;I may have only 16&nbsp;KB of RAM, severely constraining Scott's ability to create game content.  To&nbsp;give you an idea of how little 16&nbsp;KB is, the following image takes up just over 16&nbsp;KB.
 
 ![The cover of the Adventureland box, shrunk to about 16 KB](/-/images/adventureland-16kb.png#195x284)
 
-Yet Scott was able to squeeze a game engine and game content into less memory than it would take to hold this tiny image file.  Truly impressive!
+Yet Scott was able to squeeze a game engine and game content into less memory than it takes to hold this tiny image file.  Truly impressive!
 
 The **story** is clearly inspired by Colossal Cave Adventure, with the player moving through about 30 locations, solving puzzles and finding treasures.
 
