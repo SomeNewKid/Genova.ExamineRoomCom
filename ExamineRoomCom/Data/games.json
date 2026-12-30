@@ -44,8 +44,8 @@
         "title": "Zork",
         "slug": "zork",
         "kind": "text",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 3.0,
+        "expected": 2.0
     },
     {
         "year": 1984,

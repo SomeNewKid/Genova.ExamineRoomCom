@@ -9,7 +9,7 @@ using Genova.Common.Websites;
 namespace Genova.ExamineRoomCom.Html;
 
 /// <summary>
-/// Converts GAME and TIPS blocks into collapsible details with the first paragraph as the summary.
+/// Converts GAME, TIPS and SPOILERS blocks into collapsible details with the first paragraph as the summary.
 /// </summary>
 internal sealed class DetailsWrapper : IHtmlModifier
 {
@@ -28,6 +28,7 @@ internal sealed class DetailsWrapper : IHtmlModifier
             {
                 "::: GAME :::" => "::: /GAME :::",
                 "::: TIPS :::" => "::: /TIPS :::",
+                "::: SPOILERS :::" => "::: /SPOILERS :::",
                 _ => null,
             };
             if (closingMarker is null)
@@ -54,6 +55,11 @@ internal sealed class DetailsWrapper : IHtmlModifier
             }
 
             IElement details = document.CreateElement("details");
+            if (closingMarker == "::: /SPOILERS :::")
+            {
+                details.ClassName = "spoilers";
+            }
+
             IElement summary = document.CreateElement("summary");
             details.AppendChild(summary);
             while (title.FirstChild is INode child)
@@ -86,7 +92,9 @@ internal sealed class DetailsWrapper : IHtmlModifier
         }
 
         string marker = text.ToUpperInvariant();
-        return marker is "::: GAME :::" or "::: /GAME :::" or "::: TIPS :::" or "::: /TIPS :::"
+        return marker is "::: GAME :::" or "::: /GAME :::"
+            or "::: TIPS :::" or "::: /TIPS :::"
+            or "::: SPOILERS :::" or "::: /SPOILERS :::"
             ? marker
             : null;
     }

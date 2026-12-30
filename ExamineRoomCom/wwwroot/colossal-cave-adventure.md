@@ -47,8 +47,8 @@ Here are my tips for playing Colossal Cave Adventure:
 * Make use of the `SAVE` and `RESUME` functions.
 * Learn how the scoring works—it's not self-evident.
 * First play the game with the goal only of mapping the locations, using dropped objects as breadcrumbs.
-* Later play the game with the goal of solving puzzles.
-* Finally play the game with the goal of finding treasures.
+* Later play the game with the goal of solving the puzzles.
+* Finally play the game with the goal of finding the treasures.
 * The endgame does not begin as soon as you've met its requirements—continue exploring.
 
 Finally, don't be too proud to seek out answers to intractable puzzles.

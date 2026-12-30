@@ -67,7 +67,7 @@ public class DetailsWrapper_Tests
     }
 
     [Fact]
-    public async Task Modify_should_wrap_adjacent_game_and_tips_blocks_separately()
+    public async Task Modify_should_wrap_adjacent_game_tips_and_spoilers_blocks_separately()
     {
         // Arrange
         IDocument document = await new HtmlParser().ParseDocumentAsync("""
@@ -79,21 +79,57 @@ public class DetailsWrapper_Tests
             <p>Non-spoiler tips.</p>
             <ul><li>Read the instructions.</li></ul>
             <p>::: /TIPS :::</p>
+            <p>::: SPOILERS :::</p>
+            <p>Some spoiler tips.</p>
+            <p>Watch out for the <em>thief</em>.</p>
+            <p>::: /SPOILERS :::</p>
             """);
 
         // Act
         new DetailsWrapper().Modify(document);
 
         // Assert
-        document.Body!.Children.Select(e => e.LocalName).Should().Equal("details", "details");
+        document.Body!.Children.Select(e => e.LocalName).Should().Equal("details", "details", "details");
+        document.QuerySelectorAll("details.spoilers").Should().ContainSingle()
+            .Which.Should().BeSameAs(document.Body.LastElementChild);
         document.QuerySelectorAll("details > summary").Select(e => e.TextContent)
-            .Should().Equal("How I played the game.", "Non-spoiler tips.");
+            .Should().Equal("How I played the game.", "Non-spoiler tips.", "Some spoiler tips.");
         document.QuerySelector("details:first-child > p > a")!.GetAttribute("href").Should().Be("/emulator");
-        document.QuerySelector("details:last-child > ul > li")!.TextContent.Should().Be("Read the instructions.");
+        document.QuerySelector("details:nth-child(2) > ul > li")!.TextContent.Should().Be("Read the instructions.");
+        document.QuerySelector("details:last-child > p > em")!.TextContent.Should().Be("thief");
+    }
+
+    [Fact]
+    public async Task Modify_should_keep_spoiler_tips_readable_without_javascript()
+    {
+        // Arrange
+        IDocument document = await new HtmlParser().ParseDocumentAsync("""
+            <p>::: spoilers :::</p>
+            <p>Some spoiler tips.</p>
+            <p>Here are my tips.</p>
+            <ul>
+              <li>Watch the <em>thief</em>.</li>
+              <li>Try <code>LOOK</code> or read the <a href="/guide">guide</a>.</li>
+            </ul>
+            <p>Good luck.</p>
+            <p>::: /spoilers :::</p>
+            """);
+        IElement list = document.QuerySelector("ul")!;
+        string original = list.OuterHtml;
+
+        // Act
+        new DetailsWrapper().Modify(document);
+
+        // Assert
+        IElement details = document.QuerySelectorAll("details.spoilers").Should().ContainSingle().Which;
+        details.Children.Select(e => e.LocalName).Should().Equal("summary", "p", "ul", "p");
+        details.Children[2].OuterHtml.Should().Be(original);
+        details.QuerySelector("button, [hidden]").Should().BeNull();
     }
 
     [Theory]
     [InlineData("<p>No markers.</p>")]
+    [InlineData("<p>::: SPOILERS :::</p><p>Hints</p><p>::: /TIPS :::</p>")]
     [InlineData("<p>::: GAME :::</p><p>Game</p><p>::: /TIPS :::</p>")]
     [InlineData("<p>::: TIPS :::</p><p>Hints</p><p>::: /GAME :::</p>")]
     [InlineData("<p>::: TIPS :::</p><p>Missing end.</p>")]

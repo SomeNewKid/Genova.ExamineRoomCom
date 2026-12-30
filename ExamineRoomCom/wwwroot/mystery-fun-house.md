@@ -41,7 +41,7 @@ Here are my tips for playing Mystery Fun House:
 * Learn the meaning of "red herring".
 * Not all exits are obvious.
 * The maze is simple, though dropping objects as breadcrumbs still helps.
-* The game has many traps from which you cannot escape.  If&nbsp;you're stuck, you may need to resume from an earlier point.
+* The game has traps from which you cannot escape.  If&nbsp;you're stuck, you may need to resume from an earlier point.
 * Be sure to frequently `SAVE GAME`, and use AI to create a launcher with which to resume a saved game.
 
 Finally, don't be too proud to seek out answers to difficult puzzles—this is a difficult game.  Start with the [Official Scott Adams’ Adventure Hint Book](https://www.mocagh.org/ai/scottadams-hintbook-alt.pdf), which adds to the nostalgia.

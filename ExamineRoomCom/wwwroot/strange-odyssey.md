@@ -15,7 +15,7 @@ Yet Scott was able to squeeze a game engine and game content into less memory th
 
 The **story** is simple.  You are stranded on a small planetoid, and must find the part needed to repair your spacecraft, collecting treasures as you go.  Scott collaborated with Neil Broome, and together they did well to create a real otherworldly experience.
 
-The **gameplay** is the same as the other Scott Adams adventure games, which is to be expected since they use the same game engine.
+The **gameplay** is the same as that of other Scott Adams adventure games, which is to be expected since they use the same game engine.
 
 The **puzzles** were well balanced and offered a good variety.  Indeed, I think Scott's puzzle design is why his games were successful.
 
