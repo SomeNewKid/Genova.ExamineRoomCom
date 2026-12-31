@@ -48,6 +48,14 @@
         "expected": 2.0
     },
     {
+        "year": 1981,
+        "title": "Asylum",
+        "slug": "asylum",
+        "kind": "text",
+        "actual": -1.0,
+        "expected": -1.0
+    },
+    {
         "year": 1984,
         "title": "King's Quest",
         "slug": "kings-quest",

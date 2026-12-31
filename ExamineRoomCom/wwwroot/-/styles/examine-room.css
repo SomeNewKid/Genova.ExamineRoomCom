@@ -64,6 +64,10 @@ body > header .site-title a {
 
 /* Content */
 
+.nowrap {
+    white-space: nowrap;
+}
+
 h1 {
     margin-top: 2.25rem;
 }
