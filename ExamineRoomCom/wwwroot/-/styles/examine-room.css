@@ -436,6 +436,46 @@ body > footer .smallprint p {
     -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='5'/><line x1='12' y1='1' x2='12' y2='3'/><line x1='12' y1='21' x2='12' y2='23'/><line x1='4.22' y1='4.22' x2='5.64' y2='5.64'/><line x1='18.36' y1='18.36' x2='19.78' y2='19.78'/><line x1='1' y1='12' x2='3' y2='12'/><line x1='21' y1='12' x2='23' y2='12'/><line x1='4.22' y1='19.78' x2='5.64' y2='18.36'/><line x1='18.36' y1='5.64' x2='19.78' y2='4.22'/></svg>") no-repeat center;
 }
 
+/* Icons */
+
+.icon-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.icon-area p:first-child {
+    margin-top: 0;
+}
+
+.icon-area::before {
+    font-family: serif;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: currentColor;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    margin-top: 0.1rem;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.icon-info::before {
+    content: "i";
+}
+
+.icon-warn::before {
+    content: "!";
+}
+
 /* Dark theme overrides */
 
 html[data-theme="dark"] footer {

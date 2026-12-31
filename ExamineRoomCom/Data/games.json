@@ -60,8 +60,8 @@
         "title": "King's Quest",
         "slug": "kings-quest",
         "kind": "graphical",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 2.5,
+        "expected": 2.5
     },
     {
         "year": 1987,

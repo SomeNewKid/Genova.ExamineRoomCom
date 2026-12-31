@@ -147,6 +147,7 @@ public sealed class Website : WebsiteBase
             new DetailsWrapper(),
             new ImageDimensionsModifier(),
             new NoWrapModifier(),
+            new WrapperModifier(),
         };
 
         return baseModifiers.Concat(websiteModifiers);

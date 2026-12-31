@@ -13,7 +13,7 @@ namespace Genova.ExamineRoomCom.Html;
 /// </summary>
 internal sealed class NoWrapModifier : IHtmlModifier
 {
-    private static readonly string[] Phrases = ["TRS-80"];
+    private static readonly string[] Phrases = ["TRS-80", "MS-DOS"];
 
     /// <inheritdoc/>
     public void Initialize(IExecutionContext executionContext, IWebsite website)

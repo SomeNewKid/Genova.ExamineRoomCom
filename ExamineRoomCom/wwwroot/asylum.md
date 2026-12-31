@@ -15,9 +15,16 @@ The **story** is that you find yourself in a padded cell and you must escape the
 
 The **gameplay** was very interesting for its time.  The game played in real time, with time passing and events happening even if you did not enter any commands.  The inventory was more logical than that of most games, where anything which would not go into your pockets would be in your hands, and you only have two hands.  The text parser could handle natural language sentences, provided they adhered to simple structures and used a limited vocabulary.  Very impressive stuff for a TRS-80 Model&nbsp;I.
 
-The **puzzles** undermined the impressive gameplay mechanics.  The mazes were infuriating (explained in the spoilers), the puzzles were nonsensical, and their solutions required very particular word choices.  I&nbsp;surrendered to an online walkthrough.
+The **puzzles** undermined the impressive gameplay mechanics.  The mazes were infuriating (explained in the spoiler), the puzzles were nonsensical, and their solutions required very particular word choices.  I&nbsp;surrendered to an online walkthrough.
 
 There was little **enjoyment** in playing Asylum once the warmth of nostalgia passed.  This is a great pity, because the game engine was very impressive for its time.  I&nbsp;can only give the game a one-star rating.
+
+
+::: WRAPPER class="icon-area icon-warn" :::
+
+**Warning!** This game contains flashing animations, so take care if you’re sensitive to flashing lights.
+
+::: /WRAPPER :::
 
 
 ::: GAME :::
