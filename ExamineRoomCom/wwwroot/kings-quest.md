@@ -7,11 +7,13 @@ image: kings-quest
 
 The first in the King's Quest series is generally considered a pioneer of third-person graphical adventure games.  It is still very well regarded, with graphics which were impressive at the time though rudimentary now.  I&nbsp;was expecting a 2.5-star game.
 
-The **story** is that you play as a knight who must recover three magical items in order to become the next king.  Apparently this is seen as something to be desired.
+The **story** is that you play as a knight, who must recover three magical items in order to become the next king.  Apparently this is seen as something to be desired.
 
 The **gameplay** is purposely simple.  You move the character around the scene, or to the edge of the screen to move to a new location.  When the player is near a character or an item, a simple command is typed for the interaction (such as `TALK KING` or `EXAMINE TREE`).
 
-The **puzzles** are appropriate for the fairy tale theme of the game, though some solutions were made more difficult by the coarse graphics.  It is very easy to overlook something of importance, because it is rendered as a single block amongst blocky graphics.  You will likely spend a lot of time wandering about with no clue what you should be doing.
+The **graphics** are very crude.  It is very easy to overlook something of importance, because it is rendered as a single block amongst blocky graphics.  You will likely spend a lot of time wandering about with no clue what you should be doing.
+
+The **puzzles** are appropriate for the fairy tale theme of the game, though some solutions were made more difficult by the crude graphics.  
 
 The game is certainly **enjoyable**, with its rudimentary graphics providing great nostalgic charm.  However, the placement of a slow-moving character in a game world comprising over 50 locations results in a very slow-paced game.  The game slowly shifts from charming to boring.  And with the very many ways to die, the game ultimately shifts to annoying.
 
