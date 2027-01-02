@@ -76,8 +76,8 @@
         "title": "The Secret of Monkey Island",
         "slug": "the-secret-of-monkey-island",
         "kind": "graphical",
-        "actual": -1.0,
-        "expected": -1.0
+        "actual": 2.0,
+        "expected": 4.0
     },
     {
         "year": 1993,
